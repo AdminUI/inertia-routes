@@ -48,7 +48,7 @@
 			"pixelfear/composer-dist-plugin": true
 		},
 		"platform": {
-			"php": "8.4.20"
+			"php": "8.2.30"
 		}
 	},
 	"scripts": {
