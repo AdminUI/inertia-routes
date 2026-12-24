@@ -20,9 +20,6 @@ importers:
       es-toolkit:
         specifier: ^1.52.0
         version: 1.52.0
-      qs-esm:
-        specifier: ^7.0.3
-        version: 7.0.3
       react:
         specifier: '>=16.0.0'
         version: 19.3.1
@@ -60,6 +57,9 @@ importers:
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
+      qs-esm:
+        specifier: ^8.0.2
+        version: 8.0.2
       tsc-alias:
         specifier: ^1.9.8
         version: 1.9.8
@@ -3084,10 +3084,10 @@ packages:
       hookified: 2.2.0
     dev: true
 
-  /qs-esm@7.0.3:
-    resolution: {integrity: sha512-8jbjCR0PPbqoQcv83C2K/zvVeytRPwPpt3WPDbq51qyLAxcWGtXVRjSe6GHtLCoVbg9+NEFkv7GyUxqjcDIJzw==}
+  /qs-esm@8.0.2:
+    resolution: {integrity: sha512-1usFLrE/VS+23TxRpOJvELzt67e4LqbrtjvQSlsnIX0vQta1QCucxa0hcUdPiOWA5SvBLK/0JwKYHH5h7lEnVQ==}
     engines: {node: '>=18'}
-    dev: false
+    dev: true
 
   /qs@6.16.1:
     resolution: {integrity: sha512-5Px6J7rfHBAGUhNQ3es4YzcOdBBw0SDcVtThJml4RdnKw4tKs2epA0kPZ+K8X+WiHktT93RHVcQ/3ym5aTCgtg==}

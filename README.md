@@ -20,7 +20,6 @@ Requires:
 
 - Laravel
 - InertiaJS
-- qs-esm (^7.0.0)
 
 This package is designed to complement Laravel/Inertia applications that want to use named routes within their Javascript, only without the overhead of loading the routes with every single API request.
 

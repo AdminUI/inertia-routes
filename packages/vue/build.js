@@ -15,7 +15,7 @@ const config = {
 
 	plugins: [
 		nodeExternalsPlugin({
-			allowList: ["ziggy", "@vueuse/core"],
+			allowList: ["ziggy", "@vueuse/core", "qs-esm"],
 		}),
 		{
 			name: "inertia-routes",
