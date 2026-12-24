@@ -46,6 +46,15 @@ const NUMBER_RULES = ["decimal", "digits", "integer", "numeric"];
 const BOOLEAN_RULES = ["boolean", "accepted", "declined"];
 const FILE_RULES = ["file", "image", "image:allow_svg"];
 
+/**
+ * Laravel's CSRF token, needed when the form helper endpoint is configured to use the `web` middleware
+ */
+function getCsrfHeaders(): Record<string, string> {
+	if (typeof document === "undefined") return {};
+	const token = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]*)/)?.[1];
+	return token ? { "X-XSRF-TOKEN": decodeURIComponent(token) } : {};
+}
+
 function addInputBindings(value: string[], framework: Framework = "none"): FormFieldBinding {
 	const obj = {} as Partial<FormFieldBinding>;
 	const isString = intersection(value, STRING_RULES)?.length > 0;
@@ -204,13 +213,15 @@ export function useExtendedForm<TForm extends FormDataType<TForm>>(
 			headers: {
 				"Content-Type": "application/json",
 				Accept: "application/json",
+				...getCsrfHeaders(),
 			},
 			body: JSON.stringify({ routeName }),
 		})
-			.then((res) => res.json())
-			.then((json) => {
-				if (json.error) {
-					throw new Error(json.error);
+			.then(async (res) => {
+				const json = await res.json();
+				// Middleware failures (e.g. 401, 419) have a `message` rather than an `error`
+				if (!res.ok) {
+					throw new Error(json.error ?? json.message);
 				}
 				_formMeta.value = json;
 				if (autoHydrate && !isDataFunction) {

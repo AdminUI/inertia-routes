@@ -4,6 +4,7 @@ namespace AdminUI\InertiaRoutes;
 
 use AdminUI\InertiaRoutes\Commands\GenerateFormTypesCommand;
 use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use AdminUI\InertiaRoutes\InertiaRoutesResponse;
@@ -33,7 +34,8 @@ class InertiaRoutesProvider extends ServiceProvider
 		]);
 
 		// Declare the endpoint for getting input inherence
-		Route::post('/inertia-routes/form-helper', FormHelperController::class);
+		Route::post('/inertia-routes/form-helper', FormHelperController::class)
+			->middleware(Arr::wrap(config('inertia-routes.form_helper.middleware')));
 	}
 
 	private function packageSetup()

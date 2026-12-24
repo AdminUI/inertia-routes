@@ -57,10 +57,21 @@ class FormHelperController
 				->map(fn($rule) => $this->replaceEnums($rule))
 				->flatMap(fn($rule) => $this->constructRulesFromPasswordDefaults($rule))
 				->filter(fn($rule) => is_string($rule) === true)
+				->map(fn(string $rule) => $this->removeDatabaseDetails($rule))
 				->values();
 		});
 
 		return response()->json($this->checkForSpecialFields($filtered));
+	}
+
+	/**
+	 * Reduce database rules to their name, so that tables, columns and ignored IDs aren't disclosed
+	 */
+	private function removeDatabaseDetails(string $rule): string
+	{
+		$name = Str::before($rule, ':');
+
+		return in_array(strtolower($name), ['unique', 'exists'], true) ? $name : $rule;
 	}
 
 	/**

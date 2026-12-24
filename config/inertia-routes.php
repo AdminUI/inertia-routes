@@ -69,5 +69,23 @@ return [
 			 */
 			'filter' => null
 		],
-	]
+	],
+
+	/*
+    |--------------------------------------------------------------------------
+    | Form Helper Endpoint
+    |--------------------------------------------------------------------------
+    |
+    | `useExtendedForm` fetches validation rules from an endpoint registered by
+    | this package. It has no middleware by default, so it is publicly accessible
+    | and `$this->user()` is always null inside your FormRequest `rules()`.
+    |
+    | Use ['web'] to make the session user available, or ['web', 'auth'] if all of
+    | your extended forms are only used by authenticated users. Rebuild your
+    | frontend assets before enabling 'web', since it requires a CSRF token.
+    |
+    */
+	'form_helper' => [
+		'middleware' => [],
+	],
 ];

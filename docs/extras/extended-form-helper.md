@@ -88,6 +88,9 @@ public function store(CreateUserRequest $request)
 > [!WARNING]
 > If you usually validate your request input inside the controller, this won't work. You **must** use a FormRequest class
 
+> [!WARNING]
+> The endpoint that provides your rules is public by default. See [securing the form helper endpoint](../configuration/publication-configuration.md#securing-the-form-helper-endpoint).
+
 ## Submit functions
 
 All of the standard Inertia form-helper methods are available for submitting a form: `submit`, `get`, `post`, `patch`, `put` and `delete`.

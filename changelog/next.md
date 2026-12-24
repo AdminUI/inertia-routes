@@ -1,0 +1,4 @@
+- **Security**: The form helper endpoint no longer sends the parameters of `unique` and `exists` rules, which disclosed table names, column names and IDs
+- **Feature**: Added the `form_helper.middleware` config option to apply middleware to the form helper endpoint (default: none). See the configuration docs for the recommended setup
+- **Improvement**: `useExtendedForm` now sends the CSRF token when requesting form rules, so that the endpoint can use the `web` middleware
+- **Fix**: Failed form rule requests (e.g. 401, 419 or 500) no longer add a `message` field to the form
