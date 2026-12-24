@@ -1,3 +1,7 @@
+---
+frameworks: vue
+---
+
 # Vuetify Plugin
 
 > [!IMPORTANT]

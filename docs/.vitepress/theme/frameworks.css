@@ -1,0 +1,32 @@
+/* `data-framework` is set on <html> before the first paint, see ../frameworks.js */
+html[data-framework="vue"] .framework:not(.framework-vue),
+html[data-framework="vue2"] .framework:not(.framework-vue2),
+html[data-framework="svelte"] .framework:not(.framework-svelte) {
+	display: none;
+}
+
+html[data-framework="vue"] [data-option="vue"],
+html[data-framework="vue2"] [data-option="vue2"],
+html[data-framework="svelte"] [data-option="svelte"] {
+	color: var(--vp-c-text-1);
+	background-color: var(--vp-c-bg);
+	box-shadow: var(--vp-shadow-1);
+}
+
+/* Pages without support for a framework show a notice instead, `unsupported-*` comes from their frontmatter */
+html[data-framework="vue"] .unsupported-vue .vp-doc,
+html[data-framework="vue2"] .unsupported-vue2 .vp-doc,
+html[data-framework="svelte"] .unsupported-svelte .vp-doc,
+html[data-framework="vue"] .unsupported-vue .VPDocAsideOutline,
+html[data-framework="vue2"] .unsupported-vue2 .VPDocAsideOutline,
+html[data-framework="svelte"] .unsupported-svelte .VPDocAsideOutline {
+	display: none;
+}
+
+/* Leave those pages out of the navigation, Vue 2 has none of the extras */
+html[data-framework="svelte"] .VPSidebarItem.is-link:has(> .item > a[href*="/extras/vuetify-plugin"]),
+html[data-framework="svelte"] .pager-link[href*="/extras/vuetify-plugin"],
+html[data-framework="vue2"] .VPSidebar .group:has(a[href*="/extras/"]),
+html[data-framework="vue2"] .pager-link[href*="/extras/"] {
+	display: none;
+}

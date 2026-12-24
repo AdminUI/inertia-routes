@@ -1,6 +1,7 @@
 import { defineConfig } from "vitepress";
 import { generateChangelogMenu } from "./helpers/generateChangelogMenu";
 import { copyChangelogs } from "./helpers/copyChangelogs";
+import { frameworks, initScript } from "./frameworks";
 
 copyChangelogs();
 
@@ -8,6 +9,16 @@ copyChangelogs();
 export default defineConfig({
 	title: "Inertia Routes",
 	description: "Supercharge your InertiaJS experience",
+	head: [["script", {}, initScript]],
+	transformPageData({ frontmatter }) {
+		// Pages can list the frameworks they support, e.g. `frameworks: vue svelte`
+		const supported = frontmatter.frameworks?.split(" ");
+		if (!supported) return;
+		const unsupported = frameworks.filter(({ id }) => !supported.includes(id));
+		return {
+			frontmatter: { ...frontmatter, pageClass: unsupported.map(({ id }) => `unsupported-${id}`).join(" ") },
+		};
+	},
 	themeConfig: {
 		// https://vitepress.dev/reference/default-theme-config
 		nav: [{ text: "Home", link: "/" }, generateChangelogMenu()],

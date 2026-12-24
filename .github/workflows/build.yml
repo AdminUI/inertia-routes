@@ -32,6 +32,22 @@ jobs:
             - name: Execute tests
               run: vendor/bin/pest
 
+            - uses: pnpm/action-setup@v3
+              with:
+                  version: 8
+
+            - name: Use Node.js
+              uses: actions/setup-node@v3
+              with:
+                  node-version: 24
+                  cache: "pnpm"
+
+            - name: Install JavaScript dependencies
+              run: pnpm install -r
+
+            - name: Check and test JavaScript
+              run: "npm run check && npm test"
+
     tag:
         runs-on: ubuntu-latest
         permissions:

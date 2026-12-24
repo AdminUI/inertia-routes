@@ -1,6 +1,8 @@
 # Setting Inertia Routes up in Your App
 
-In your InertiaJS app's entry file, you should install Inertia Routes as a plugin like so:
+In your InertiaJS app's entry file, you should install Inertia Routes like so:
+
+<Framework only="vue">
 
 ::: code-group
 
@@ -36,7 +38,68 @@ createInertiaApp({
 
 :::
 
+</Framework>
+
+<Framework only="vue2">
+
+```js
+// app.js
+import Vue from "vue";
+import { createInertiaApp } from "@inertiajs/vue2";
+import { useInertiaRoutes } from "@adminui/inertia-routes/vue2";
+
+createInertiaApp({
+  resolve: (name) => require(`./Pages/${name}`),
+  setup({ el, App, props, plugin }) {
+    Vue.use(plugin);
+    Vue.use(useInertiaRoutes(props));
+
+    new Vue({
+      render: (h) => h(App, props),
+    }).$mount(el);
+  },
+});
+```
+
+This adds `$route` to every component. To add a `route` method as well, pass `{ mixin: true }` as the second argument to `Vue.use`.
+
+</Framework>
+
+<Framework only="svelte">
+
+```js
+// app.js
+import { createInertiaApp } from "@inertiajs/svelte";
+import { inertiaRoutes } from "@adminui/inertia-routes/svelte";
+
+createInertiaApp({
+  withApp(context, { page }) {
+    inertiaRoutes(context, { page });
+  },
+});
+```
+
+If you use the `setup` option instead, create the context yourself:
+
+```js
+import { mount } from "svelte";
+
+createInertiaApp({
+  setup({ el, App, props }) {
+    const context = new Map();
+    inertiaRoutes(context, { page: props.initialPage });
+    mount(App, { target: el, props, context });
+  },
+});
+```
+
+</Framework>
+
+<Framework only="vue svelte">
+
 ## With Server-Side Rendering
+
+<Framework only="vue">
 
 From Inertia v3 onwards, SSR should work out-of-the-box when using the Inertia Vite plugin, there is no longer a need for a separate `ssr.js` file.
 
@@ -61,3 +124,13 @@ createServer((page) =>
   }),
 );
 ```
+
+</Framework>
+
+<Framework only="svelte">
+
+The setup above works for server-side rendering too, there's nothing else to add.
+
+</Framework>
+
+</Framework>

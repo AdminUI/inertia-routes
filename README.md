@@ -14,6 +14,7 @@
 Currently supports:
 
 - Vue 3
+- Svelte 5
 - Vue 2 (limited features)
 
 Requires:

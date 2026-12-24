@@ -1,0 +1,38 @@
+{
+	"name": "@adminui/inertia-routes__svelte",
+	"version": "1.0.0",
+	"description": "",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "../../dist/svelte/types/index.d.ts",
+			"svelte": "../../dist/svelte/src/index.js"
+		}
+	},
+	"scripts": {
+		"build": "node ./build.js",
+		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"test": "vitest run"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"peerDependencies": {
+		"@inertiajs/svelte": "^3.0.0",
+		"svelte": "^5.0.0"
+	},
+	"devDependencies": {
+		"@inertiajs/core": "^3.12.0",
+		"@inertiajs/svelte": "^3.12.0",
+		"@sveltejs/package": "^4.0.1",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@testing-library/svelte": "^5.4.2",
+		"esbuild": "^0.28.2",
+		"jsdom": "^29.0.0",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.4",
+		"vitest": "^5.1.2"
+	}
+}

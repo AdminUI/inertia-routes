@@ -1,5 +1,7 @@
+- **Feature**: Added support for Svelte 5 with Inertia v3, from `@adminui/inertia-routes/svelte`. Includes routes, the extended form helper and the page resolver
 - **Security**: The form helper endpoint no longer sends the parameters of `unique` and `exists` rules, which disclosed table names, column names and IDs
 - **Feature**: Added the `form_helper.middleware` config option to apply middleware to the form helper endpoint (default: none). See the configuration docs for the recommended setup
 - **Improvement**: `useExtendedForm` now sends the CSRF token when requesting form rules, so that the endpoint can use the `web` middleware
 - **Fix**: Failed form rule requests (e.g. 401, 419 or 500) no longer add a `message` field to the form
 - **Improvement**: `qs-esm` is now bundled (v8), so you no longer need to install it in your own project
+- **Improvement**: `es-toolkit` is now declared as a peer dependency. If you use the Vue 3 package, make sure that it's installed in your project

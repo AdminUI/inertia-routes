@@ -1,6 +1,10 @@
+---
+frameworks: vue svelte
+---
+
 # Extended Inertia Form Helper
 
-This composable supercharges the standard Inertia form helper by connecting with the Laravel controller, and accessing your FormRequest rules to provide the following features:
+`useExtendedForm` supercharges the standard Inertia form helper by connecting with the Laravel controller, and accessing your FormRequest rules to provide the following features:
 
 ## Standard form inputs
 
@@ -8,7 +12,9 @@ This composable supercharges the standard Inertia form helper by connecting with
 - Resolves your route and uses it for submission methods
 - Infers necessary HTML attributes based on Laravel validation rules (required,minlength,maxlength,step,accept,type=email)
 - Adds required to inputs when present in the ruleset
-- Automatic v-model binding
+- Automatic two-way binding of values
+
+<Framework only="vue">
 
 ## Vuetify form components
 
@@ -16,7 +22,11 @@ This composable supercharges the standard Inertia form helper by connecting with
 - Passes a label field derived from the field name
 - Activates counter for strings with a min:NUM or max:NUM validation
 
+</Framework>
+
 ## Usage
+
+<Framework only="vue">
 
 ```html
 <template>
@@ -35,26 +45,79 @@ This composable supercharges the standard Inertia form helper by connecting with
 </script>
 ```
 
+</Framework>
+
+<Framework only="svelte">
+
+Spread a field's binding onto its input. This adds the attributes from your validation rules, and binds the value in both directions:
+
+```svelte
+<script>
+  import { useExtendedForm } from "@adminui/inertia-routes/svelte";
+
+  const form = useExtendedForm("users.store");
+</script>
+
+<form onsubmit={form.post}>
+  <input {...form.bind.name} />
+  {#if form.errors.name}<p>{form.errors.name}</p>{/if}
+  <button disabled={form.processing}>Save</button>
+</form>
+```
+
+When a submit method is used directly as an event handler, it also calls `preventDefault()` for you.
+
+### What gets bound
+
+| **Rules**                                 | **Input type** | **Bound to**                                        |
+| ----------------------------------------- | -------------- | --------------------------------------------------- |
+| `boolean`, `accepted`, `declined`         | `checkbox`     | `checked`                                           |
+| `integer`, `numeric`, `decimal`, `digits` | `number`       | `value`, as a number, or `null` when empty          |
+| `file`, `image`                           | `file`         | The selected file                                   |
+| `array`, with files inside (`photos.*`)   | `file`         | An array of the selected files                      |
+| Anything else                             |                | `value`, which also works for selects and textareas |
+
+- To change an attribute, put it after the spread: `<input {...form.bind.password} type="password" />`
+- Checkboxes are only `required` if the field has the `accepted` rule, because a required checkbox must be ticked
+- Your own components can use the spread too, if they have a [bindable](https://svelte.dev/docs/svelte/$bindable) `value` (or `checked` for booleans)
+- For anything else, such as radio buttons, use `bind:group={form.role}` or `bind:value={form.name}`. Pass `model: false` to leave the value out of every binding
+
+> [!NOTE]
+> Bindings are empty until your form's rules have been fetched. If you render a component that needs them straight away, wrap it in `{#if form.bind.name}`.
+
+</Framework>
+
 ## Props
 
 The following props can be passed to `useExtendedForm`:
 
-| **Arg**                  | **Type**        | **Default** | **Description**                                                               |
-| ------------------------ | --------------- | ----------- | ----------------------------------------------------------------------------- |
-| `routeName`              | `RouteProp`     | _required_  | Either a string route name, or a tuple with [routeName, routeParams (object)] |
-| `options`                | `object`        |             |                                                                               |
-| `options.rememberKey`    | `string`        | None        | Inertia form key to store data/errors in history state                        |
-| `options.data`           | `object`        | None        | Any default data needed to pass to `useForm`                                  |
-| `options.framework`      | `Framework`     | "none"      | Currently "none" or "vuetify", add extra bindings to Vuetify inputs           |
-| `options.autoHydrate`    | `boolean`       | true        | Infer form fields and default values from your controller form request        |
-| `options.model`          | `boolean`       | true        | Include v-model in the automatic bindings for each input                      |
-| `options.resetOnSuccess` | `boolean`       | false       | Reset the form to default when it is successfully submitted                   |
-| `options.visitOptions`   | `object`        | {}          | Inertia visit options that are passed through to submission methods           |
-| `options.transform`      | `(data) => data`| null        | Transform the form data object before submission                              |
-| `options.removeNull`     | `boolean|string[]`| false     | Strip null values from the form submission payload                            |
-| `options.immediateMeta`  | `boolean`       | true        | Immediately fetches form meta data, otherwise call `form.getMeta()`           |
+| **Arg**                  | **Type**              | **Default** | **Description**                                                               |
+| ------------------------ | --------------------- | ----------- | ----------------------------------------------------------------------------- |
+| `routeName`              | `RouteProp`           | _required_  | Either a string route name, or a tuple with [routeName, routeParams (object)] |
+| `options`                | `object`              |             |                                                                               |
+| `options.rememberKey`    | `string`              | None        | Inertia form key to store data/errors in history state                        |
+| `options.data`           | `object`              | None        | Any default data needed to pass to `useForm`                                  |
+| `options.autoHydrate`    | `boolean`             | true        | Infer form fields and default values from your controller form request        |
+| `options.model`          | `boolean`             | true        | Include the value in the automatic bindings for each input                    |
+| `options.resetOnSuccess` | `boolean`             | false       | Reset the form to default when it is successfully submitted                   |
+| `options.visitOptions`   | `object`              | {}          | Inertia visit options that are passed through to submission methods           |
+| `options.transform`      | `(data) => data`      | null        | Transform the form data object before submission                              |
+| `options.removeNull`     | `boolean \| string[]` | false       | Strip null values from the form submission payload                            |
+| `options.immediateMeta`  | `boolean`             | true        | Immediately fetches form meta data, otherwise call `form.getMeta()`           |
+
+<Framework only="vue">
+
+The Vue version has one more option:
+
+| **Arg**             | **Type**    | **Default** | **Description**                                                     |
+| ------------------- | ----------- | ----------- | ------------------------------------------------------------------- |
+| `options.framework` | `Framework` | "none"      | Currently "none" or "vuetify", add extra bindings to Vuetify inputs |
+
+</Framework>
 
 ## Advanced Example
+
+<Framework only="vue">
 
 ```js
 import { useExtendedForm } from "@adminui/inertia-routes";
@@ -73,6 +136,27 @@ const form = useExtendedForm(
   },
 );
 ```
+
+</Framework>
+
+<Framework only="svelte">
+
+```svelte
+<script>
+  import { useExtendedForm } from "@adminui/inertia-routes/svelte";
+
+  const { account } = $props();
+
+  const form = useExtendedForm(() => ["users.store", { account: account.id }], {
+    data: { name: `${account.name} user` },
+    model: false,
+  });
+</script>
+
+<input {...form.bind.name} bind:value={form.name} />
+```
+
+</Framework>
 
 ## Requirements
 
@@ -133,6 +217,8 @@ const onSubmit = () => {
 };
 ```
 
+<Framework only="vue">
+
 ## Highlighting Vuetify required fields
 
 If you want your required fields to stand out, try adding
@@ -145,3 +231,5 @@ If you want your required fields to stand out, try adding
 ```
 
 to your stylesheet.
+
+</Framework>

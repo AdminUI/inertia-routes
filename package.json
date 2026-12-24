@@ -21,6 +21,11 @@
 			"types": "./dist/vue2/types/index.d.ts",
 			"import": "./dist/vue2/index.mjs",
 			"require": "./dist/vue2/index.cjs"
+		},
+		"./svelte": {
+			"types": "./dist/svelte/types/index.d.ts",
+			"svelte": "./dist/svelte/src/index.js",
+			"default": "./dist/svelte/src/index.js"
 		}
 	},
 	"scripts": {
@@ -30,7 +35,9 @@
 		"docs:dev": "vitepress dev docs --host",
 		"docs:build": "vitepress build docs",
 		"docs:preview": "vitepress preview docs",
-		"docs:deploy": "npm run docs:build && gh-pages -d docs/.vitepress/dist"
+		"docs:deploy": "npm run docs:build && gh-pages -d docs/.vitepress/dist",
+		"test": "pnpm -r --if-present test",
+		"check": "pnpm -r --if-present check"
 	},
 	"keywords": [
 		"laravel",
@@ -46,15 +53,14 @@
 		"url": "https://github.com/AdminUI/inertia-routes"
 	},
 	"license": "MIT",
-	"dependencies": {
-		"es-toolkit": "^1.52.0"
-	},
 	"peerDependencies": {
+		"@inertiajs/svelte": "^3.0.0",
 		"@inertiajs/vue2": "^1.0.0",
 		"@inertiajs/vue3": "^2.0.0 || ^3.0.0",
 		"@vueuse/core": "^11.0.0 || ^12.0.0 || ^13.0.0 || ^14.0.0",
+		"es-toolkit": "^1.52.0",
 		"react": ">=16.0.0",
-		"svelte": ">=3.0.0",
+		"svelte": "^5.0.0",
 		"vue": ">=3.0.0 || ^2.7.0"
 	},
 	"peerDependenciesMeta": {
@@ -75,10 +81,14 @@
 		},
 		"@inertiajs/vue3": {
 			"optional": true
+		},
+		"@inertiajs/svelte": {
+			"optional": true
 		}
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"es-toolkit": "^1.52.0",
 		"esbuild": "^0.28.2",
 		"esbuild-node-externals": "^2.0.0",
 		"eslint": "^10.13.0",
